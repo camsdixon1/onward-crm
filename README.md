@@ -130,3 +130,7 @@ Pull requests are welcome! Please feel free to submit a Pull Request.
 ## License
 
 MIT
+
+## Local data import
+
+See the [Relay ETL guide](etl/README.md) for preview, verification and local PostgreSQL loading.

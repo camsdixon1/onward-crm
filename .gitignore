@@ -42,3 +42,9 @@ yarn-error.log*
 next-env.d.ts
 
 /lib/generated/prisma
+
+# Local imports
+*.db*
+*.sqlite*
+__pycache__/
+.venv/

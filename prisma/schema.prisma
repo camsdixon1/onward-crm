@@ -60,6 +60,7 @@ model User {
 }
 
 model Workspace {
+  sourceRecords SourceRecord[]
   id        String   @id @default(cuid())
   name      String
   slug      String   @unique
@@ -385,4 +386,21 @@ model NotificationPreference {
   atMentions          Boolean  @default(true)
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
+}
+
+/// Current source snapshot, including unassigned leads and aggregate marketing reports.
+model SourceRecord {
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  kind        String
+  sourceKey   String
+  provider    String
+  companyId   String?
+  targetId    String?
+  payload     Json
+  importedAt  DateTime @default(now())
+
+  @@id([workspaceId, kind, sourceKey])
+  @@index([workspaceId, provider, kind])
+  @@index([workspaceId, companyId])
 }
